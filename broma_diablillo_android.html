@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d0b">
+<title>😈 Has caído en la trampa</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#080d0b;color:#eaffef;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    display:grid;place-items:center;padding:22px}
+  main{width:min(100%,430px);border:1px solid #1d5b35;border-radius:22px;
+    padding:26px;background:linear-gradient(160deg,#101d15,#080d0b 70%);
+    box-shadow:0 0 35px #16a34a22;text-align:center}
+  .emoji{font-size:76px;line-height:1.2}
+  .tag{color:#65f58a;font-size:12px;letter-spacing:2px;font-weight:800}
+  h1{font-size:25px;margin:12px 0;color:#7cff9d}
+  p{color:#c4d8c9;line-height:1.55}
+  button{border:0;border-radius:999px;background:#39e875;color:#05210e;
+    padding:14px 22px;font-weight:800;font-size:16px;margin-top:12px;cursor:pointer}
+  .track{height:13px;background:#1a3323;border-radius:20px;overflow:hidden;margin:22px 0 8px}
+  .bar{height:100%;width:0;background:#45f17c;transition:width .18s linear}
+  #scan,#reveal{display:none}
+  .small{font-size:12px;color:#8da996}
+  .status{color:#8cffaa;font-weight:700;min-height:24px}
+  .reveal{border:1px solid #2e9b51;border-radius:16px;padding:18px;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+  <div class="emoji" aria-hidden="true">😈</div>
+  <div class="tag">SIMULACIÓN DE BROMA · 100 % INOFENSIVA</div>
+  <section id="intro">
+    <h1>¿Te atreves a comprobarlo?</h1>
+    <p>Pulsa para iniciar un escaneo ficticio con estética hacker.</p>
+    <button id="start">Iniciar escaneo</button>
+  </section>
+  <section id="scan" aria-live="polite">
+    <h1>⚠ Escaneando dispositivo…</h1>
+    <p class="status" id="status">Preparando simulación…</p>
+    <div class="track"><div class="bar" id="bar"></div></div>
+    <p id="percent">0 %</p>
+    <p class="small">Animación visual: no se analiza ni modifica tu teléfono.</p>
+  </section>
+  <section id="reveal">
+    <div class="reveal">
+      <div class="emoji">😂</div>
+      <h1>¡HAS CAÍDO EN LA TRAMPA!</h1>
+      <p>Era solo una broma. No hay virus, no se ha instalado nada y no se ha accedido a tus datos.</p>
+    </div>
+    <button id="again">Volver a verlo</button>
+  </section>
+  <p class="small">Demostración educativa · No recopila información</p>
+</main>
+<script>
+const intro=document.getElementById('intro'), scan=document.getElementById('scan'),
+ reveal=document.getElementById('reveal'), bar=document.getElementById('bar'),
+ percent=document.getElementById('percent'), status=document.getElementById('status');
+let timer;
+function reset(){
+ clearInterval(timer); intro.style.display='block'; scan.style.display='none';
+ reveal.style.display='none'; bar.style.width='0%'; percent.textContent='0 %';
+}
+document.getElementById('start').addEventListener('click',()=>{
+ intro.style.display='none'; scan.style.display='block';
+ let n=0;
+ const messages=['Iniciando animación…','Comprobando archivos (simulado)…',
+ 'Analizando sistema (simulado)…','Finalizando escaneo ficticio…'];
+ timer=setInterval(()=>{
+   n=Math.min(100,n+4); bar.style.width=n+'%'; percent.textContent=n+' %';
+   status.textContent=messages[Math.min(3,Math.floor(n/28))];
+   if(n>=100){clearInterval(timer);scan.style.display='none';reveal.style.display='block';}
+ },130);
+});
+document.getElementById('again').addEventListener('click',reset);
+</script>
+</body>
+</html>
